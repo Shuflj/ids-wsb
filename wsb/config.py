@@ -24,8 +24,8 @@ CLOSE_HOUR = 16
 TICKER_PATTERNS = {
     "GME": [re.compile(r"\bgme\b|gamestop|game\s?stop", re.I)],
     "AMC": [re.compile(r"\bamc\b", re.I)],
-    "BB": [re.compile(r"\bBB\b"), re.compile(r"\$bb\b|blackberry", re.I)],
-    "NOK": [re.compile(r"\bNOK\b"), re.compile(r"\$nok\b|nokia", re.I)],
+    "BB": [re.compile(r"\bbb\b|blackberry", re.I)],
+    "NOK": [re.compile(r"\bnok\b|nokia", re.I)],
 }
 
 MAX_LAG = 5
