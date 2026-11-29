@@ -38,6 +38,10 @@ def main():
     }
     granger_all = goal2.granger_table(panel)
     granger_late = goal2.granger_table(panel[panel["date"] >= C.SQUEEZE_END])
+    diffed = goal2.differenced(panel)
+    adf_diff = goal2.stationarity(diffed).loc[["attn", "absret"]]
+    granger_diff = goal2.granger_table(diffed)
+    granger_diff_late = goal2.granger_table(diffed[diffed["date"] >= C.SQUEEZE_END])
 
     print("goal 3: prediction")
     pred, info = goal3.run(panel)
@@ -45,6 +49,7 @@ def main():
     C.RESULTS.mkdir(exist_ok=True)
     granger_all.to_csv(C.RESULTS / "granger_all.csv", index=False)
     granger_late.to_csv(C.RESULTS / "granger_after_squeeze.csv", index=False)
+    granger_diff.to_csv(C.RESULTS / "granger_differenced.csv", index=False)
     pred.to_csv(C.RESULTS / "prediction.csv", index=False)
 
     plots.timeline(panel)
@@ -97,6 +102,24 @@ def main():
         "",
         "![granger](figures/granger.png)",
         "",
+        "### Robustness: day-to-day changes",
+        "",
+        "GME mentions and GME absolute return both fade from January to August, so the ADF "
+        "test can't confirm they are stationary, and two series sharing a trend can look "
+        "related through the trend alone. Repeating the mention / abs. return tests on "
+        "day-to-day changes (today minus yesterday) removes that trend.",
+        "",
+        "ADF p-values of the changes:",
+        "",
+        table(adf_diff),
+        "",
+        "Number of stocks with p < 0.05 at lag 1, using changes:",
+        "",
+        goal2.summary(granger_diff).merge(goal2.summary(granger_diff_late),
+                                          on=["direction", "test"],
+                                          suffixes=(" (all days)", " (from 16 Feb)"))
+        .to_markdown(index=False),
+        "",
         "## Goal 3: prediction",
         "",
         f"Trained on {info['train_rows']} rows before {C.TEST_START}, tested on "
@@ -107,7 +130,7 @@ def main():
         "![prediction](figures/prediction.png)",
         "",
     ]
-    (C.RESULTS / "report.md").write_text("\n".join(report))
+    (C.RESULTS / "report.md").write_text("\n".join(report), encoding="utf-8")
     print("done, see results/report.md")
 
 

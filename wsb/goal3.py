@@ -19,12 +19,15 @@ TASKS = {
 
 
 def make_features(panel):
-    df = panel[panel["covered"]].sort_values(["ticker", "date"]).copy()
+    # shift over all trading days, then drop days without Reddit data, so a gap
+    # gives a missing lag rather than pairing days a week or two apart
+    df = panel.sort_values(["ticker", "date"]).copy()
     g = df.groupby("ticker")
     for v in MARKET + REDDIT:
         df[f"{v}_lag1"] = g[v].shift(1)
     for v in ["attn", "absret", "abvol", "ret"]:
         df[f"next_{v}"] = g[v].shift(-1)
+    df = df[df["covered"]]
     df = pd.get_dummies(df, columns=["ticker"], prefix="is", drop_first=True, dtype=float)
     return df.dropna()
 

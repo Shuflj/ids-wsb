@@ -1,7 +1,8 @@
 import warnings
 
 import pandas as pd
-from statsmodels.tsa.stattools import adfuller, grangercausalitytests
+import statsmodels.api as sm
+from statsmodels.tsa.stattools import adfuller
 
 from . import config as C
 
@@ -30,16 +31,30 @@ def cross_correlation(panel, reddit_var, market_var, max_lag=C.MAX_LAG):
 
 
 def granger_p(d, cause, effect, lag):
-    data = d[[effect, cause]].dropna()
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        res = grangercausalitytests(data, maxlag=[lag])
-    return res[lag][0]["ssr_ftest"][1]
+    # d holds every trading day, so shift(k) is k trading days back; days without
+    # Reddit data are NaN and drop out instead of being skipped over
+    X = pd.DataFrame({f"{v}_lag{k}": d[v].shift(k)
+                      for v in (effect, cause) for k in range(1, lag + 1)})
+    X[effect] = d[effect]
+    X = X.dropna()
+    own = [f"{effect}_lag{k}" for k in range(1, lag + 1)]
+    other = [f"{cause}_lag{k}" for k in range(1, lag + 1)]
+    restricted = sm.OLS(X[effect], sm.add_constant(X[own])).fit()
+    full = sm.OLS(X[effect], sm.add_constant(X[own + other])).fit()
+    return full.compare_f_test(restricted)[1]
+
+
+def differenced(panel, variables=("attn", "absret")):
+    # day-to-day changes, removing the slow Jan -> Aug fade that both series share
+    panel = panel.sort_values(["ticker", "date"]).copy()
+    for v in variables:
+        panel[v] = panel.groupby("ticker")[v].diff()
+    return panel
 
 
 def granger_table(panel, lags=(1, 2, 3)):
     rows = []
-    for t, d in panel[panel["covered"]].groupby("ticker"):
+    for t, d in panel.sort_values("date").groupby("ticker"):
         for reddit_var, market_var in PAIRS:
             for cause, effect, direction in [(reddit_var, market_var, "Reddit -> market"),
                                              (market_var, reddit_var, "market -> Reddit")]:

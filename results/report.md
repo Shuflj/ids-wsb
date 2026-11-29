@@ -61,59 +61,59 @@ Granger tests, all days:
 
 | ticker   | direction        | test                        |   p_lag1 |   p_lag2 |   p_lag3 |
 |:---------|:-----------------|:----------------------------|---------:|---------:|---------:|
-| AMC      | Reddit -> market | mentions -> abs. return     |    0.035 |    0.031 |    0.949 |
-| AMC      | market -> Reddit | abs. return -> mentions     |    0     |    0.005 |    0.003 |
-| AMC      | Reddit -> market | mentions -> abnormal volume |    0.114 |    0.183 |    0.128 |
-| AMC      | market -> Reddit | abnormal volume -> mentions |    0.005 |    0.041 |    0.032 |
-| AMC      | Reddit -> market | sentiment -> return         |    0.88  |    0.188 |    0.247 |
-| AMC      | market -> Reddit | return -> sentiment         |    0.695 |    0.719 |    0.73  |
-| BB       | Reddit -> market | mentions -> abs. return     |    0     |    0     |    0.022 |
-| BB       | market -> Reddit | abs. return -> mentions     |    0     |    0.025 |    0.233 |
-| BB       | Reddit -> market | mentions -> abnormal volume |    0.092 |    0.328 |    0.025 |
-| BB       | market -> Reddit | abnormal volume -> mentions |    0.006 |    0.161 |    0.173 |
-| BB       | Reddit -> market | sentiment -> return         |    0.836 |    0.529 |    0.607 |
-| BB       | market -> Reddit | return -> sentiment         |    0.018 |    0.511 |    0.86  |
-| GME      | Reddit -> market | mentions -> abs. return     |    0     |    0.009 |    0.012 |
-| GME      | market -> Reddit | abs. return -> mentions     |    0     |    0.002 |    0.014 |
-| GME      | Reddit -> market | mentions -> abnormal volume |    0.865 |    0.916 |    0.848 |
-| GME      | market -> Reddit | abnormal volume -> mentions |    0.044 |    0.051 |    0.004 |
-| GME      | Reddit -> market | sentiment -> return         |    0.479 |    0.281 |    0.625 |
-| GME      | market -> Reddit | return -> sentiment         |    0.901 |    0.597 |    0.496 |
-| NOK      | Reddit -> market | mentions -> abs. return     |    0     |    0.02  |    0.559 |
-| NOK      | market -> Reddit | abs. return -> mentions     |    0     |    0.004 |    0.012 |
-| NOK      | Reddit -> market | mentions -> abnormal volume |    0.785 |    0.802 |    0.41  |
-| NOK      | market -> Reddit | abnormal volume -> mentions |    0.001 |    0.052 |    0.062 |
-| NOK      | Reddit -> market | sentiment -> return         |    0.809 |    0.428 |    0.038 |
-| NOK      | market -> Reddit | return -> sentiment         |    0.165 |    0.282 |    0.618 |
+| AMC      | Reddit -> market | mentions -> abs. return     |    0.043 |    0.042 |    0.807 |
+| AMC      | market -> Reddit | abs. return -> mentions     |    0     |    0.002 |    0.001 |
+| AMC      | Reddit -> market | mentions -> abnormal volume |    0.073 |    0.096 |    0.068 |
+| AMC      | market -> Reddit | abnormal volume -> mentions |    0.003 |    0.017 |    0.007 |
+| AMC      | Reddit -> market | sentiment -> return         |    0.772 |    0.237 |    0.412 |
+| AMC      | market -> Reddit | return -> sentiment         |    0.779 |    0.577 |    0.506 |
+| BB       | Reddit -> market | mentions -> abs. return     |    0.001 |    0     |    0.089 |
+| BB       | market -> Reddit | abs. return -> mentions     |    0     |    0.058 |    0.406 |
+| BB       | Reddit -> market | mentions -> abnormal volume |    0.1   |    0.24  |    0.072 |
+| BB       | market -> Reddit | abnormal volume -> mentions |    0.009 |    0.362 |    0.304 |
+| BB       | Reddit -> market | sentiment -> return         |    0.56  |    0.784 |    0.431 |
+| BB       | market -> Reddit | return -> sentiment         |    0.016 |    0.609 |    0.866 |
+| GME      | Reddit -> market | mentions -> abs. return     |    0     |    0.009 |    0.01  |
+| GME      | market -> Reddit | abs. return -> mentions     |    0     |    0.003 |    0.014 |
+| GME      | Reddit -> market | mentions -> abnormal volume |    0.904 |    0.999 |    0.677 |
+| GME      | market -> Reddit | abnormal volume -> mentions |    0.046 |    0.029 |    0     |
+| GME      | Reddit -> market | sentiment -> return         |    0.332 |    0.236 |    0.536 |
+| GME      | market -> Reddit | return -> sentiment         |    0.944 |    0.616 |    0.375 |
+| NOK      | Reddit -> market | mentions -> abs. return     |    0     |    0.026 |    0.649 |
+| NOK      | market -> Reddit | abs. return -> mentions     |    0     |    0.002 |    0.007 |
+| NOK      | Reddit -> market | mentions -> abnormal volume |    0.673 |    0.578 |    0.325 |
+| NOK      | market -> Reddit | abnormal volume -> mentions |    0.001 |    0.051 |    0.071 |
+| NOK      | Reddit -> market | sentiment -> return         |    0.79  |    0.259 |    0.009 |
+| NOK      | market -> Reddit | return -> sentiment         |    0.186 |    0.295 |    0.553 |
 
 Granger tests from 16 Feb:
 
 | ticker   | direction        | test                        |   p_lag1 |   p_lag2 |   p_lag3 |
 |:---------|:-----------------|:----------------------------|---------:|---------:|---------:|
-| AMC      | Reddit -> market | mentions -> abs. return     |    0.185 |    0.349 |    0.211 |
-| AMC      | market -> Reddit | abs. return -> mentions     |    0.013 |    0.019 |    0.027 |
-| AMC      | Reddit -> market | mentions -> abnormal volume |    0.187 |    0.387 |    0.504 |
-| AMC      | market -> Reddit | abnormal volume -> mentions |    0.043 |    0.047 |    0.01  |
-| AMC      | Reddit -> market | sentiment -> return         |    0.227 |    0.378 |    0.367 |
-| AMC      | market -> Reddit | return -> sentiment         |    0.207 |    0.424 |    0.532 |
-| BB       | Reddit -> market | mentions -> abs. return     |    0.005 |    0.002 |    0.006 |
-| BB       | market -> Reddit | abs. return -> mentions     |    0.066 |    0.037 |    0.172 |
-| BB       | Reddit -> market | mentions -> abnormal volume |    0.39  |    0.75  |    0.108 |
-| BB       | market -> Reddit | abnormal volume -> mentions |    0.029 |    0.13  |    0.099 |
-| BB       | Reddit -> market | sentiment -> return         |    0.335 |    0.551 |    0.756 |
-| BB       | market -> Reddit | return -> sentiment         |    0.183 |    0.295 |    0.5   |
-| GME      | Reddit -> market | mentions -> abs. return     |    0.016 |    0.021 |    0.033 |
-| GME      | market -> Reddit | abs. return -> mentions     |    0.088 |    0.003 |    0.01  |
-| GME      | Reddit -> market | mentions -> abnormal volume |    0.909 |    0.861 |    0.885 |
-| GME      | market -> Reddit | abnormal volume -> mentions |    0.136 |    0.212 |    0.007 |
-| GME      | Reddit -> market | sentiment -> return         |    0.447 |    0.836 |    0.991 |
-| GME      | market -> Reddit | return -> sentiment         |    0.056 |    0.101 |    0.183 |
-| NOK      | Reddit -> market | mentions -> abs. return     |    0.329 |    0.332 |    0.345 |
-| NOK      | market -> Reddit | abs. return -> mentions     |    0.01  |    0.011 |    0.018 |
-| NOK      | Reddit -> market | mentions -> abnormal volume |    0.276 |    0.604 |    0.424 |
-| NOK      | market -> Reddit | abnormal volume -> mentions |    0.588 |    0.015 |    0.038 |
-| NOK      | Reddit -> market | sentiment -> return         |    0.458 |    0.601 |    0.091 |
-| NOK      | market -> Reddit | return -> sentiment         |    0.279 |    0.522 |    0.322 |
+| AMC      | Reddit -> market | mentions -> abs. return     |    0.107 |    0.234 |    0.601 |
+| AMC      | market -> Reddit | abs. return -> mentions     |    0.003 |    0.007 |    0.004 |
+| AMC      | Reddit -> market | mentions -> abnormal volume |    0.219 |    0.466 |    0.583 |
+| AMC      | market -> Reddit | abnormal volume -> mentions |    0.028 |    0.017 |    0.001 |
+| AMC      | Reddit -> market | sentiment -> return         |    0.23  |    0.353 |    0.572 |
+| AMC      | market -> Reddit | return -> sentiment         |    0.133 |    0.275 |    0.334 |
+| BB       | Reddit -> market | mentions -> abs. return     |    0.017 |    0.017 |    0.033 |
+| BB       | market -> Reddit | abs. return -> mentions     |    0.114 |    0.145 |    0.314 |
+| BB       | Reddit -> market | mentions -> abnormal volume |    0.706 |    0.946 |    0.294 |
+| BB       | market -> Reddit | abnormal volume -> mentions |    0.072 |    0.251 |    0.132 |
+| BB       | Reddit -> market | sentiment -> return         |    0.365 |    0.689 |    0.673 |
+| BB       | market -> Reddit | return -> sentiment         |    0.153 |    0.532 |    0.627 |
+| GME      | Reddit -> market | mentions -> abs. return     |    0.013 |    0.017 |    0.038 |
+| GME      | market -> Reddit | abs. return -> mentions     |    0.072 |    0.006 |    0.008 |
+| GME      | Reddit -> market | mentions -> abnormal volume |    0.865 |    0.715 |    0.817 |
+| GME      | market -> Reddit | abnormal volume -> mentions |    0.143 |    0.162 |    0     |
+| GME      | Reddit -> market | sentiment -> return         |    0.685 |    0.907 |    0.966 |
+| GME      | market -> Reddit | return -> sentiment         |    0.07  |    0.087 |    0.12  |
+| NOK      | Reddit -> market | mentions -> abs. return     |    0.435 |    0.296 |    0.375 |
+| NOK      | market -> Reddit | abs. return -> mentions     |    0.007 |    0.008 |    0.009 |
+| NOK      | Reddit -> market | mentions -> abnormal volume |    0.246 |    0.523 |    0.452 |
+| NOK      | market -> Reddit | abnormal volume -> mentions |    0.577 |    0.015 |    0.047 |
+| NOK      | Reddit -> market | sentiment -> return         |    0.463 |    0.396 |    0.023 |
+| NOK      | market -> Reddit | return -> sentiment         |    0.224 |    0.447 |    0.298 |
 
 Number of stocks with p < 0.05 at lag 1:
 
@@ -122,21 +122,43 @@ Number of stocks with p < 0.05 at lag 1:
 | Reddit -> market | mentions -> abnormal volume |                                  0 |                                     0 |
 | Reddit -> market | mentions -> abs. return     |                                  4 |                                     2 |
 | Reddit -> market | sentiment -> return         |                                  0 |                                     0 |
-| market -> Reddit | abnormal volume -> mentions |                                  4 |                                     2 |
+| market -> Reddit | abnormal volume -> mentions |                                  4 |                                     1 |
 | market -> Reddit | abs. return -> mentions     |                                  4 |                                     2 |
 | market -> Reddit | return -> sentiment         |                                  1 |                                     0 |
 
 ![granger](figures/granger.png)
 
+### Robustness: day-to-day changes
+
+GME mentions and GME absolute return both fade from January to August, so the ADF test can't confirm they are stationary, and two series sharing a trend can look related through the trend alone. Repeating the mention / abs. return tests on day-to-day changes (today minus yesterday) removes that trend.
+
+ADF p-values of the changes:
+
+|        |   GME |   AMC |   BB |   NOK |
+|:-------|------:|------:|-----:|------:|
+| attn   |     0 |     0 |    0 |     0 |
+| absret |     0 |     0 |    0 |     0 |
+
+Number of stocks with p < 0.05 at lag 1, using changes:
+
+| direction        | test                        |   tickers with p < 0.05 (all days) |   tickers with p < 0.05 (from 16 Feb) |
+|:-----------------|:----------------------------|-----------------------------------:|--------------------------------------:|
+| Reddit -> market | mentions -> abnormal volume |                                  0 |                                     0 |
+| Reddit -> market | mentions -> abs. return     |                                  2 |                                     0 |
+| Reddit -> market | sentiment -> return         |                                  0 |                                     0 |
+| market -> Reddit | abnormal volume -> mentions |                                  0 |                                     1 |
+| market -> Reddit | abs. return -> mentions     |                                  1 |                                     1 |
+| market -> Reddit | return -> sentiment         |                                  1 |                                     0 |
+
 ## Goal 3: prediction
 
-Trained on 256 rows before 2021-05-01, tested on 232 rows (03 May – 13 Aug).
+Trained on 256 rows before 2021-05-01, tested on 208 rows (06 May – 13 Aug).
 
 | predict tomorrow's   |   naive |   own history |   + other side | metric   |
 |:---------------------|--------:|--------------:|---------------:|:---------|
-| mentions             |   0.413 |         0.499 |          0.502 | R2       |
-| abs. return          |  -0.384 |        -0.001 |         -0.061 | R2       |
-| abnormal volume      |   0.506 |         0.491 |          0.503 | R2       |
-| up or down           |   0.552 |         0.595 |          0.56  | accuracy |
+| mentions             |   0.4   |         0.477 |          0.488 | R2       |
+| abs. return          |  -0.366 |         0.009 |         -0.101 | R2       |
+| abnormal volume      |   0.559 |         0.522 |          0.524 | R2       |
+| up or down           |   0.543 |         0.582 |          0.572 | accuracy |
 
 ![prediction](figures/prediction.png)
