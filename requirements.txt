@@ -8,3 +8,4 @@ vaderSentiment>=3.3.2
 kagglehub>=0.3
 matplotlib>=3.9
 tabulate>=0.9
+notebook>=7

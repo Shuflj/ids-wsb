@@ -5,7 +5,7 @@ from sklearn.metrics import accuracy_score, r2_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from . import config as C
+from wsb import config as C
 
 MARKET = ["ret", "absret", "abvol"]
 REDDIT = ["attn", "share", "sent"]

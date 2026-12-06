@@ -4,7 +4,7 @@ import pandas as pd
 import statsmodels.api as sm
 from statsmodels.tsa.stattools import adfuller
 
-from . import config as C
+from wsb import config as C
 
 PAIRS = [("attn", "absret"), ("attn", "abvol"), ("sent", "ret")]
 NAMES = {"attn": "mentions", "absret": "abs. return", "abvol": "abnormal volume",

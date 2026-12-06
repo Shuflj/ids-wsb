@@ -4,7 +4,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from . import config as C
+from wsb import config as C
+
+FIGURES = C.ROOT / "extra" / "results" / "figures"
 
 BLUE, ORANGE, GRAY, LIGHT = "#2a78d6", "#eb6834", "#8a8984", "#d6d5d0"
 GRID, TEXT = "#e8e7e3", "#52514e"
@@ -18,8 +20,8 @@ plt.rcParams.update({
 
 
 def save(fig, name):
-    C.FIGURES.mkdir(parents=True, exist_ok=True)
-    fig.savefig(C.FIGURES / name, dpi=150, bbox_inches="tight")
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    fig.savefig(FIGURES / name, dpi=150, bbox_inches="tight")
     plt.close(fig)
 
 
