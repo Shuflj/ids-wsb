@@ -42,7 +42,7 @@ In January 2021 users of the Reddit forum r/wallstreetbets (WSB) pushed up the p
 
 ## Results
 
-**Wall Street moves first and Reddit follows. We find no sign that Reddit moves prices back.**
+**Price moves tend to come first and Reddit attention follows. We found no clear sign of the reverse.** The evidence is moderate (rank correlations around 0.3) and clear for two of the four stocks.
 
 | Stock | Market → Reddit (rank corr. / Granger p) | Reddit → market (rank corr. / Granger p) |
 |---|---|---|
@@ -51,7 +51,7 @@ In January 2021 users of the Reddit forum r/wallstreetbets (WSB) pushed up the p
 | GME | 0.15 / 0.90 | 0.07 / 0.45 |
 | BB | −0.07 / 0.74 | 0.14 / 0.12 |
 
-From 16 February, with the slow fade and the previous day removed. Bold = significant at 5%. A big price move brings attention the next day for AMC and NOK. No stock shows a lasting link from attention to the next day's move, so the data do not support a feedback loop. Without removing the fade, GME looks linked in both directions (0.33 and 0.31), but that comes from attention and volatility fading together.
+From 16 February, with the slow fade and the previous day removed. Bold = significant at 5%. For AMC and NOK, attention tends to rise the day after a big price move. We found no stock with a clear link from attention to the next day's move, so our data do not support a feedback loop (which is not the same as showing there is none). Without removing the fade, GME looks linked in both directions (0.33 and 0.31), but that comes from attention and volatility fading together.
 
 **Forecast**
 
@@ -62,7 +62,7 @@ From 16 February, with the slow fade and the previous day removed. Bold = signif
 | Price only | 3.57 |
 | Price + Reddit attention | **3.25** |
 
-Reddit attention helps a little to predict **how big** tomorrow's move will be. It still helps when the squeeze weeks are left out of training (3.70 vs 3.39). Given the results above, this is best read as attention showing how "hot" a stock is lately, not as Reddit moving prices. It says nothing about **which way** the price goes.
+Adding Reddit attention lowers the error for **how big** tomorrow's move will be a little. It still does when the squeeze weeks are left out of training (3.70 vs 3.39). Given the results above, this possibly reflects how "hot" a stock is lately rather than Reddit moving prices. At most it is a risk signal. It says nothing about **which way** the price goes.
 
 **Limitations.** The posts are a scraped sample of WSB with an undocumented collection method and gaps (4 May, 2–9 June, 21–30 July); there are only 124 days with Reddit data; the results are associations, not proof of what causes what; news could drive both attention and prices.
 
