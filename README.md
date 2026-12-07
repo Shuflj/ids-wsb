@@ -29,7 +29,7 @@ In January 2021 users of the Reddit forum r/wallstreetbets (WSB) pushed up the p
 | `wsb/panel.py` | finds mentions, assigns posts to trading days, builds the daily table |
 | `wsb/sentiment.py` | sentiment classifier (TF-IDF + logistic regression) and its check against VADER |
 | `results/figures/` | poster figures (PDF and PNG) |
-| `extra/` | an earlier, more detailed version of the analysis that is not on the poster: Granger tests, cross-correlations, sentiment, a larger prediction model. Run with `python -m extra.old_analysis`; output in `extra/results/report.md` |
+| `extra/` | an earlier, more detailed version of the analysis: Granger tests, cross-correlations, sentiment, a larger prediction model. Run with `python -m extra.old_analysis`; output in `extra/results/report.md` |
 
 ## Method
 
@@ -43,7 +43,7 @@ In January 2021 users of the Reddit forum r/wallstreetbets (WSB) pushed up the p
 
 ## Results
 
-**Price moves tend to come first and Reddit attention follows. We found no clear sign of the reverse.**
+**Price moves tend to come first and Reddit attention follows. We found no clear sign of the reverse.** The evidence is moderate (rank correlations around 0.3) and clear for two of the four stocks.
 
 | Stock | Market → Reddit (rank corr. / Granger p) | Reddit → market (rank corr. / Granger p) |
 |---|---|---|
@@ -52,7 +52,7 @@ In January 2021 users of the Reddit forum r/wallstreetbets (WSB) pushed up the p
 | GME | 0.15 / 0.90 | 0.07 / 0.45 |
 | BB | −0.07 / 0.74 | 0.14 / 0.12 |
 
-From 16 February, with the slow fade and the previous day removed. Bold = significant at 5%. A big price move brings attention the next day for AMC and NOK. No stock shows a lasting link from attention to the next day's move, so the data do not support a feedback loop. Without removing the fade, GME looks linked in both directions (0.33 and 0.31), but that comes from attention and volatility fading together.
+From 16 February, with the slow fade and the previous day removed. Bold = significant at 5%. For AMC and NOK, attention tends to rise the day after a big price move. We found no stock with a clear link from attention to the next day's move, so our data do not support a feedback loop (which is not the same as showing there is none). Without removing the fade, GME looks linked in both directions (0.33 and 0.31), but that comes from attention and volatility fading together.
 
 **Forecast**
 
@@ -65,7 +65,7 @@ From 16 February, with the slow fade and the previous day removed. Bold = signif
 | Price + Reddit attention | 3.25 |
 | Price, last 20 days + Reddit attention | **3.14** |
 
-Reddit attention helps a little to predict **how big** tomorrow's move will be, about as much as the average move of the last 20 days does without any Reddit data. On top of the 20-day average it still lowers the error slightly (3.23 to 3.14; without the squeeze weeks in training 3.29 to 3.24). Given the results above, this is best read as attention showing how "hot" a stock is lately, not as Reddit moving prices. It says nothing about **which way** the price goes.
+Reddit attention helps a little to predict **how big** tomorrow's move will be, about as much as the average move of the last 20 days does without any Reddit data. On top of the 20-day average it still lowers the error slightly (3.23 to 3.14; without the squeeze weeks in training 3.29 to 3.24). Given the results above, this possibly reflects how "hot" a stock is lately rather than Reddit moving prices. At most it is a risk signal. It says nothing about **which way** the price goes.
 
 **Sentiment**
 
